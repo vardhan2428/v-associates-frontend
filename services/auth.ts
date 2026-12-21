@@ -29,7 +29,7 @@ function getApiUrl(path: string): string {
     throw new Error("NEXT_PUBLIC_API_URL is not configured.");
   }
 
-  return `${API_BASE_URL}${path}`;
+  return `${API_BASE_URL.replace(/\/$/, "")}${path}`;
 }
 
 async function getErrorMessage(response: Response): Promise<string> {
@@ -83,6 +83,10 @@ export async function verifyOtp(
   }
 
   const data: OtpVerifyResponse = await response.json();
+
+  if (!data?.accessToken) {
+    throw new Error("Authentication token missing from server response.");
+  }
 
   setAccessToken(data.accessToken);
 

@@ -19,7 +19,7 @@ function getApiUrl(path: string): string {
     throw new Error("NEXT_PUBLIC_API_URL is not configured.");
   }
 
-  return `${API_BASE_URL}${path}`;
+  return `${API_BASE_URL.replace(/\/$/, "")}${path}`;
 }
 
 export async function apiRequest(

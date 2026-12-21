@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -20,7 +20,13 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
-  const { markAuthenticated } = useAuth();
+  const { status, markAuthenticated } = useAuth();
+
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.replace("/admin/dashboard");
+    }
+  }, [status, router]);
 
   async function handleRequestOtp() {
     try {
@@ -51,16 +57,17 @@ export default function AdminLoginPage() {
       setIsLoading(true);
       setError("");
 
-      await verifyOtp(challengeId, otp);
+      const data = await verifyOtp(challengeId, otp);
+
+      if (!data.accessToken) {
+        throw new Error("Authentication token missing from response.");
+      }
 
       markAuthenticated();
-
-      router.replace("/admin/dashboard");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "OTP verification failed."
       );
-    } finally {
       setIsLoading(false);
     }
   }
