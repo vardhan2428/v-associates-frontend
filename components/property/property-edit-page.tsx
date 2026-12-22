@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, AlertCircle, CheckCircle2, Star, Trash2, Eye } from "lucide-react";
+import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Select } from "@/components/ui/select";
 import { getMissingPublishFields } from "@/lib/property-publish-check";
 
@@ -103,24 +104,26 @@ export default function PropertyEditPage() {
     }
   }
 
-  async function handleDelete() {
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+
+  function handleDelete() {
     if (!property) return;
-    if (
-      !window.confirm(
-        `Delete "${property.title || "this property"}"? This action cannot be undone.`
-      )
-    ) {
-      return;
-    }
+    setConfirmDeleteOpen(true);
+  }
+
+  async function confirmDelete() {
+    if (!property) return;
     setIsDeleting(true);
     setActionError(null);
     try {
       await deleteProperty(property.id);
+      setConfirmDeleteOpen(false);
       router.replace("/admin/properties");
     } catch (err) {
       setActionError(
         err instanceof Error ? err.message : "Failed to delete property."
       );
+      setConfirmDeleteOpen(false);
       setIsDeleting(false);
     }
   }
@@ -452,6 +455,16 @@ export default function PropertyEditPage() {
           />
         </PropertySection>
       </div>
+
+      <AlertDialog
+        open={confirmDeleteOpen}
+        title="Delete Property"
+        description={`Delete "${property.title || "this property"}"? This action cannot be undone.`}
+        confirmLabel="Delete"
+        loading={isDeleting}
+        onConfirm={confirmDelete}
+        onClose={() => setConfirmDeleteOpen(false)}
+      />
     </div>
   );
 }

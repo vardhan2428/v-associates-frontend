@@ -20,6 +20,15 @@ const SORT_MAP: Record<string, string> = {
 };
 
 const CATEGORY_TYPES: Record<string, PropertyType[]> = {
+  // Exact backend PropertyType values
+  APARTMENT: ["APARTMENT"],
+  INDEPENDENT_HOUSE: ["INDEPENDENT_HOUSE"],
+  VILLA: ["VILLA"],
+  RESIDENTIAL_PLOT: ["RESIDENTIAL_PLOT"],
+  AGRICULTURAL_LAND: ["AGRICULTURAL_LAND"],
+  COMMERCIAL_PROPERTY: ["COMMERCIAL_PROPERTY"],
+  COMMERCIAL_LAND: ["COMMERCIAL_LAND"],
+  // Legacy grouped category query params kept for backward compatibility
   residential: ["APARTMENT", "INDEPENDENT_HOUSE", "VILLA"],
   commercial: ["COMMERCIAL_PROPERTY", "COMMERCIAL_LAND"],
   plot: ["RESIDENTIAL_PLOT"],
@@ -137,8 +146,8 @@ export default function PropertiesCatalogue() {
               Explore Properties
             </h1>
             <p className="mt-4 text-[15px] leading-7 text-white/85 sm:text-base sm:leading-8">
-              Discover residential properties, commercial spaces, plots, and
-              agricultural lands across North Coastal Andhra Pradesh.
+              Discover Residential Properties, Pommercial Spaces, Plots and
+              Agricultural Lands across North Andhra Pradesh.
             </p>
           </div>
         </Container>
@@ -149,7 +158,7 @@ export default function PropertiesCatalogue() {
           <SectionHeading
             eyebrow="Find Your Property"
             title="Available Properties"
-            description="Browse our property listings and discover opportunities that match your needs."
+            description="Browse property listings and discover opportunities that match your needs."
           />
 
           <div className="mt-8">

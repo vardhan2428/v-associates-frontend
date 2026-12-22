@@ -8,6 +8,7 @@ import type {
 } from "@/types/property";
 import { deletePropertyImage, getPropertyImages, setPrimaryPropertyImage, uploadPropertyImage } from "@/services/property.api";
 import Image from "next/image";
+import { AlertDialog } from "@/components/ui/alert-dialog";
 
 interface PropertyImagesFormProps {
   property: PropertyResponse;
@@ -170,12 +171,15 @@ export default function PropertyImagesForm({
     }
   }
 
-  async function handleDelete(imageId: string) {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this image?"
-    );
+  const [pendingDeleteImageId, setPendingDeleteImageId] = useState<string | null>(null);
 
-    if (!confirmed) return;
+  function handleDelete(imageId: string) {
+    setPendingDeleteImageId(imageId);
+  }
+
+  async function confirmDeleteImage() {
+    if (!pendingDeleteImageId) return;
+    const imageId = pendingDeleteImageId;
 
     setBusyImageId(imageId);
     setError("");
@@ -192,6 +196,7 @@ export default function PropertyImagesForm({
           : "Failed to delete image."
       );
     } finally {
+      setPendingDeleteImageId(null);
       setBusyImageId(null);
     }
   }
@@ -346,6 +351,16 @@ export default function PropertyImagesForm({
       {success && (
         <p className="text-sm text-success">{success}</p>
       )}
+
+      <AlertDialog
+        open={pendingDeleteImageId !== null}
+        title="Delete Image"
+        description="Are you sure you want to delete this image? This action cannot be undone."
+        confirmLabel="Delete"
+        loading={pendingDeleteImageId !== null && busyImageId === pendingDeleteImageId}
+        onConfirm={confirmDeleteImage}
+        onClose={() => setPendingDeleteImageId(null)}
+      />
     </div>
   );
 }

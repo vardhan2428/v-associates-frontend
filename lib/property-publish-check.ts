@@ -39,13 +39,7 @@ export function getMissingPublishFields(property: PropertyResponse): string[] {
   requireValue(missing, property.listingPurpose, "Listing purpose");
   requirePositive(missing, property.expectedPrice, "Expected price");
 
-  // 2. Owner details
-  if (!property.ownerDetails) {
-    missing.push("Owner name", "Owner contact number");
-  } else {
-    requireText(missing, property.ownerDetails.ownerName, "Owner name");
-    requireText(missing, property.ownerDetails.contactNumber, "Owner contact number");
-  }
+  // 2. Owner details are private and never shown publicly, so not mandatory here.
 
   // 3. Location details
   if (!property.location) {
@@ -84,8 +78,6 @@ export function getMissingPublishFields(property: PropertyResponse): string[] {
       requireValue(missing, d.plotFacing, "Plot facing");
       requirePositive(missing, d.roadWidthFeet, "Road width (feet)");
       requireValue(missing, d.cornerPlot, "Corner plot");
-      requireText(missing, d.approvalType, "Approval type");
-      requireText(missing, d.approvalNumber, "Approval number");
       break;
     }
     case "AGRICULTURAL_LAND": {
@@ -94,18 +86,12 @@ export function getMissingPublishFields(property: PropertyResponse): string[] {
         missing.push("Agricultural land details");
         break;
       }
-      requireText(missing, d.surveyNumber, "Survey number");
       requirePositive(missing, d.landArea, "Land area");
       requireValue(missing, d.areaUnit, "Area unit");
       requireText(missing, d.landType, "Land type");
       requireText(missing, d.soilType, "Soil type");
       requireText(missing, d.waterSource, "Water source");
       requireValue(missing, d.roadAccess, "Road access");
-      if (d.roadAccess === true) {
-        requirePositive(missing, d.roadWidthFeet, "Road width (feet)");
-      }
-      requireValue(missing, d.fencingAvailable, "Fencing available");
-      requireText(missing, d.cultivationDetails, "Cultivation details");
       break;
     }
     case "APARTMENT": {
@@ -140,8 +126,6 @@ export function getMissingPublishFields(property: PropertyResponse): string[] {
         missing.push("Independent house details");
         break;
       }
-      requireText(missing, d.houseName, "House name");
-      requireText(missing, d.houseNumber, "House number");
       requireMin(missing, d.bedrooms, 0, "Bedrooms");
       requireMin(missing, d.bathrooms, 0, "Bathrooms");
       requireMin(missing, d.floors, 1, "Floors");
@@ -200,7 +184,6 @@ export function getMissingPublishFields(property: PropertyResponse): string[] {
         break;
       }
       requireText(missing, d.commercialPropertyName, "Commercial property name");
-      requireText(missing, d.propertyCategory, "Property category");
       requireText(missing, d.unitNumber, "Unit number");
       requireMin(missing, d.floorNumber, 0, "Floor number");
       requireMin(missing, d.totalFloors, 1, "Total floors");
@@ -228,11 +211,8 @@ export function getMissingPublishFields(property: PropertyResponse): string[] {
         missing.push("Commercial land details");
         break;
       }
-      requireText(missing, d.surveyNumber, "Survey number");
       requirePositive(missing, d.landArea, "Land area");
       requireValue(missing, d.areaUnit, "Area unit");
-      requireText(missing, d.landCategory, "Land category");
-      requireText(missing, d.zoningType, "Zoning type");
       requireValue(missing, d.roadAccess, "Road access");
       if (d.roadAccess === true) {
         requirePositive(missing, d.roadWidthFeet, "Road width (feet)");
@@ -243,8 +223,6 @@ export function getMissingPublishFields(property: PropertyResponse): string[] {
       requireValue(missing, d.electricityAvailable, "Electricity available");
       requireText(missing, d.landLevel, "Land level");
       requireText(missing, d.suitableFor, "Suitable for");
-      requireText(missing, d.approvalType, "Approval type");
-      requireText(missing, d.approvalNumber, "Approval number");
       break;
     }
   }

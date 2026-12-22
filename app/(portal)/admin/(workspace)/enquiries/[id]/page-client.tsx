@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Loader2, Mail, Phone, Trash2 } from "lucide-react";
+import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { deleteEnquiry, getEnquiry, updateEnquiry } from "@/services/enquiry.api";
@@ -17,6 +18,8 @@ export default function EnquiryDetailPage() {
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -59,14 +62,23 @@ export default function EnquiryDetailPage() {
     }
   }
 
-  async function handleDelete() {
+  function handleDelete() {
     if (!enquiry) return;
-    if (!window.confirm("Delete this enquiry permanently?")) return;
+    setConfirmDeleteOpen(true);
+  }
+
+  async function confirmDelete() {
+    if (!enquiry) return;
+    setDeleting(true);
     try {
       await deleteEnquiry(enquiry.id);
+      setConfirmDeleteOpen(false);
       router.replace("/admin/enquiries");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to delete enquiry.");
+      setConfirmDeleteOpen(false);
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -145,12 +157,14 @@ export default function EnquiryDetailPage() {
                 {enquiry.phone}
               </a>
             </p>
-            <p className="flex items-center gap-2 text-foreground">
-              <Mail size={15} className="text-brand-green" />
-              <a href={`mailto:${enquiry.email}`} className="hover:underline">
-                {enquiry.email}
-              </a>
-            </p>
+            {enquiry.email && (
+              <p className="flex items-center gap-2 text-foreground">
+                <Mail size={15} className="text-brand-green" />
+                <a href={`mailto:${enquiry.email}`} className="hover:underline">
+                  {enquiry.email}
+                </a>
+              </p>
+            )}
           </div>
           {enquiry.propertyId && (
             <p className="text-sm">
@@ -219,6 +233,16 @@ export default function EnquiryDetailPage() {
           </Button>
         </form>
       </div>
+
+      <AlertDialog
+        open={confirmDeleteOpen}
+        title="Delete Enquiry"
+        description="Delete this enquiry permanently? This action cannot be undone."
+        confirmLabel="Delete"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onClose={() => setConfirmDeleteOpen(false)}
+      />
     </div>
   );
 }

@@ -25,7 +25,7 @@ export default function ContactForm() {
     try {
       await submitPublicEnquiry({
         name: name.trim(),
-        email: email.trim(),
+        email: email.trim() || undefined,
         phone: phone.trim(),
         subject: subject.trim() || undefined,
         message: message.trim(),
@@ -125,16 +125,15 @@ export default function ContactForm() {
             htmlFor="contact-email"
             className="mb-1.5 block text-sm font-medium text-foreground"
           >
-            Email address *
+            Email address
           </label>
           <input
             id="contact-email"
             type="email"
-            required
             maxLength={200}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder="you@example.com (optional)"
             className={inputClass}
           />
         </div>

@@ -81,6 +81,7 @@ export interface UpdatePropertyLocationRequest {
   longitude?: number | null;
   latitude?: number | null;
   remark?: string | null;
+  mapEmbedUrl?: string | null;
 }
 
 export interface PropertyLocationResponse {
@@ -92,6 +93,7 @@ export interface PropertyLocationResponse {
   longitude: number | null;
   latitude: number | null;
   remark: string | null;
+  mapEmbedUrl: string | null;
   createdAt: string;
   updatedAt: string;
 }

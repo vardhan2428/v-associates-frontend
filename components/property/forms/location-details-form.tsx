@@ -12,6 +12,7 @@ import type {
 } from "@/types/property";
 import { updatePropertyLocation } from "@/services/property.api";
 import FormField from "@/components/shared/forms/form-field";
+import { extractMapEmbedUrl, getSafeMapEmbedUrl } from "@/lib/maps";
 
 interface LocationDetailsFormProps {
   property: PropertyResponse;
@@ -42,6 +43,14 @@ const locationSchema = z.object({
   }, "Latitude must be between -90 and 90"),
 
   remark: z.string().max(1000, "Remark cannot exceed 1000 characters"),
+
+  mapEmbedUrl: z
+    .string()
+    .max(2500, "Map embed input is too long")
+    .refine(
+      (value) => value.trim() === "" || getSafeMapEmbedUrl(value) !== null,
+      "Paste a valid HTTPS Google Maps embed URL or <iframe> code (from Share → Embed a map)"
+    ),
 });
 
 type LocationFormValues = z.infer<typeof locationSchema>;
@@ -60,6 +69,7 @@ function getDefaultValues(
     longitude: location?.longitude?.toString() ?? "",
     latitude: location?.latitude?.toString() ?? "",
     remark: location?.remark ?? "",
+    mapEmbedUrl: location?.mapEmbedUrl ?? "",
   };
 }
 
@@ -75,6 +85,7 @@ export default function LocationDetailsForm({
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isDirty },
   } = useForm<LocationFormValues>({
     resolver: zodResolver(locationSchema),
@@ -90,6 +101,9 @@ export default function LocationDetailsForm({
   const longitude = location?.longitude?.toString() ?? "";
   const latitude = location?.latitude?.toString() ?? "";
   const remark = location?.remark ?? "";
+  const mapEmbedUrl = location?.mapEmbedUrl ?? "";
+  const watchedMapEmbedUrl = watch("mapEmbedUrl");
+  const previewMapUrl = getSafeMapEmbedUrl(watchedMapEmbedUrl);
 
   // Reset only when location data changes.
   // Changes to other property sections won't discard this form's edits.
@@ -103,8 +117,9 @@ export default function LocationDetailsForm({
       longitude,
       latitude,
       remark,
+      mapEmbedUrl,
     });
-  }, [village, mandal, district, state, pincode, longitude, latitude, remark, reset]);
+  }, [village, mandal, district, state, pincode, longitude, latitude, remark, mapEmbedUrl, reset]);
 
   async function onSubmit(values: LocationFormValues) {
     setIsSaving(true);
@@ -164,6 +179,14 @@ export default function LocationDetailsForm({
         if (newLatitude !== oldLatitude) {
           payload.latitude = newLatitude;
         }
+      }
+
+      // Map embed URL (extracts iframe src if full snippet was pasted)
+      const normalizedMapUrl = extractMapEmbedUrl(values.mapEmbedUrl);
+      const oldMapUrl = location?.mapEmbedUrl ?? "";
+
+      if (normalizedMapUrl !== oldMapUrl) {
+        payload.mapEmbedUrl = normalizedMapUrl || null;
       }
 
       // Nothing changed.
@@ -275,6 +298,50 @@ export default function LocationDetailsForm({
           <p className="text-xs text-destructive">
             {errors.remark.message}
           </p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        <label
+          htmlFor="location-map-embed"
+          className="text-sm font-medium text-foreground"
+        >
+          Google Maps Embed Link
+        </label>
+
+        <textarea
+          id="location-map-embed"
+          rows={2}
+          placeholder="Paste Google Maps embed URL or full <iframe> snippet (optional)"
+          {...register("mapEmbedUrl")}
+          aria-invalid={!!errors.mapEmbedUrl}
+          className={`w-full rounded-lg border bg-background px-3 py-2 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15 ${
+            errors.mapEmbedUrl ? "border-destructive" : "border-input"
+          }`}
+        />
+
+        <p className="text-xs text-muted">
+          In Google Maps, click <strong>Share → Embed a map</strong> and paste
+          the link or full iframe code here.
+        </p>
+
+        {errors.mapEmbedUrl && (
+          <p className="text-xs text-destructive">
+            {errors.mapEmbedUrl.message}
+          </p>
+        )}
+
+        {previewMapUrl && (
+          <div className="overflow-hidden rounded-xl border border-border bg-surface-muted">
+            <iframe
+              src={previewMapUrl}
+              title="Property location map preview"
+              className="h-64 w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
         )}
       </div>
 

@@ -24,13 +24,13 @@ export default function ContactCTA() {
             </div>
 
             <h2 className="font-serif text-3xl font-semibold leading-[1.16] tracking-[-0.01em] text-white sm:text-[2.4rem]">
-              Looking for the Right Property?
+              Looking for the Right Property ?
             </h2>
 
             <p className="mt-4 text-[15px] leading-7 text-white/85 sm:text-base">
               Tell us what you&apos;re looking for. Our team will help
               you explore property opportunities across
-              Visakhapatnam, Vizianagaram, and Srikakulam.
+              Visakhapatnam, Vizianagaram and Srikakulam.
             </p>
 
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">

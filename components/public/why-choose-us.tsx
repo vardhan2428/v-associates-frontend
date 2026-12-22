@@ -14,7 +14,7 @@ const reasons = [
     icon: MapPinned,
     title: "Regional Knowledge",
     description:
-      "Focused on property opportunities across Visakhapatnam, Vizianagaram, and Srikakulam.",
+      "Focused on property opportunities across Visakhapatnam, Vizianagaram and Srikakulam.",
   },
   {
     icon: Users,

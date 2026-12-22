@@ -26,13 +26,13 @@ const services: Service[] = [
   {
     title: "Residential & Commercial Plots",
     description:
-      "Explore residential plots, commercial spaces, and property investment opportunities.",
+      "Explore residential plots, commercial spaces and property investment opportunities.",
     icon: MapPinned,
   },
   {
     title: "Agricultural Land",
     description:
-      "Discover agricultural land opportunities across North Coastal Andhra Pradesh.",
+      "Discover agricultural land opportunities across North Andhra Pradesh.",
     icon: Sprout,
   },
   {

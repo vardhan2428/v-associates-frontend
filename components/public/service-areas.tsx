@@ -32,7 +32,7 @@ export default function ServiceAreas() {
       <Container>
         <SectionHeading
           eyebrow="Our Locations"
-          title="Serving North Coastal Andhra Pradesh"
+          title="Serving North Andhra Pradesh"
           description="We focus on helping customers explore real estate opportunities across three key districts."
           align="center"
         />

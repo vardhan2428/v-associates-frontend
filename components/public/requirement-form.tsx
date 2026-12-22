@@ -52,7 +52,7 @@ export default function RequirementForm() {
     try {
       await submitPublicRequirement({
         name: name.trim(),
-        email: email.trim(),
+        email: email.trim() || undefined,
         phone: phone.trim(),
         propertyType: propertyType || undefined,
         listingPurpose: listingPurpose || undefined,
@@ -156,16 +156,15 @@ export default function RequirementForm() {
 
         <div>
           <label htmlFor="req-email" className="mb-1.5 block text-sm font-medium">
-            Email address *
+            Email address
           </label>
           <input
             id="req-email"
             type="email"
-            required
             maxLength={200}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder="you@example.com (optional)"
             className={inputClass}
           />
         </div>

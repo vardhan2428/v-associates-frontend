@@ -7,8 +7,8 @@ import Container from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 
 const highlights = [
-  "Focus on North Coastal Andhra Pradesh",
-  "Residential, commercial and agricultural properties",
+  "Focus on North Andhra Pradesh",
+  "Residential, Commercial Properties and Agricultural Lands",
   "Personalised property assistance",
   "Customer-focused real estate consultancy",
 ];
@@ -35,7 +35,7 @@ export default function AboutSection() {
                 Our focus
               </p>
               <p className="mt-1 font-display text-base font-semibold">
-                North Coastal Andhra
+                North Andhra
               </p>
             </div>
           </div>
@@ -54,14 +54,14 @@ export default function AboutSection() {
             </h2>
 
             <p className="mt-5 text-[15px] leading-7 text-muted sm:text-base">
-              V Associates Real Estate and Consultancy is focused on
+              V Associates Real Estate & Consultancy is focused on
               providing property opportunities and real estate assistance
-              across Visakhapatnam, Vizianagaram, and Srikakulam.
+              across Visakhapatnam, Vizianagaram and Srikakulam.
             </p>
 
             <p className="mt-3.5 text-[15px] leading-7 text-muted sm:text-base">
-              Whether you are exploring residential plots, commercial
-              properties, or agricultural land, we aim to make your
+              Whether you are exploring Residential Plots, Commercial
+              Properties or Agricultural Land, we aim to make your
               property journey simpler and more informed.
             </p>
 

@@ -63,10 +63,10 @@ export default function SiteHeader() {
             />
 
             <span className="leading-none">
-              <span className="block font-brand text-[1.35rem] font-semibold leading-[1.08] tracking-[0.005em] text-primary">
+              <span className="block font-brand text-[1.35rem] font-semibold leading-[1.08] tracking-[0.005em] text-primary uppercase">
                 V Associates
               </span>
-              <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.18em] text-muted">
+              <span className="mt-1 block text-[10px] font-medium uppercase tracking-wide text-muted">
                 Real Estate & Consultancy
               </span>
             </span>

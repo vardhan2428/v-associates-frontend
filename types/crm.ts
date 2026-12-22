@@ -13,7 +13,7 @@ export interface EnquiryResponse {
   propertyId: string | null;
   propertyTitle: string | null;
   name: string;
-  email: string;
+  email: string | null;
   phone: string;
   subject: string | null;
   message: string;
@@ -27,7 +27,7 @@ export interface EnquiryResponse {
 export interface CreatePublicEnquiryRequest {
   propertyId?: string;
   name: string;
-  email: string;
+  email?: string;
   phone: string;
   subject?: string;
   message: string;
@@ -44,7 +44,7 @@ export type RequirementStatus = "NEW" | "REVIEWING" | "MATCHED" | "CLOSED";
 export interface RequirementResponse {
   id: string;
   name: string;
-  email: string;
+  email: string | null;
   phone: string;
   propertyType: PropertyType | null;
   listingPurpose: ListingPurpose | null;
@@ -61,7 +61,7 @@ export interface RequirementResponse {
 
 export interface CreatePublicRequirementRequest {
   name: string;
-  email: string;
+  email?: string;
   phone: string;
   propertyType?: PropertyType;
   listingPurpose?: ListingPurpose;

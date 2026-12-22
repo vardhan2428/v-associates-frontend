@@ -10,6 +10,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 
+import { AlertDialog } from "@/components/ui/alert-dialog";
 import PropertiesToolbar, {
   type PropertyFilters,
 } from "@/components/admin/properties-toolbar";
@@ -104,20 +105,29 @@ export default function PropertiesPage() {
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<{
+    id: string;
+    title: string;
+  } | null>(null);
 
-  async function handleDeleteProperty(id: string, title: string) {
-    if (!window.confirm(`Delete "${title}"? This action cannot be undone.`)) {
-      return;
-    }
+  function handleDeleteProperty(id: string, title: string) {
+    setPendingDelete({ id, title });
+  }
+
+  async function confirmDeleteProperty() {
+    if (!pendingDelete) return;
+    const { id } = pendingDelete;
     setDeletingId(id);
     setError(null);
     try {
       await deleteProperty(id);
+      setPendingDelete(null);
       setRetryCount((count) => count + 1);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to delete property."
       );
+      setPendingDelete(null);
     } finally {
       setDeletingId(null);
     }
@@ -377,6 +387,20 @@ export default function PropertiesPage() {
           </>
         )}
       </section>
+
+      <AlertDialog
+        open={pendingDelete !== null}
+        title="Delete Property"
+        description={
+          pendingDelete
+            ? `Delete "${pendingDelete.title}"? This action cannot be undone.`
+            : ""
+        }
+        confirmLabel="Delete"
+        loading={deletingId !== null}
+        onConfirm={confirmDeleteProperty}
+        onClose={() => setPendingDelete(null)}
+      />
     </div>
   );
 }

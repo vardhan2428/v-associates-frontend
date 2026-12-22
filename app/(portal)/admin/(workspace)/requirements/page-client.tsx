@@ -174,7 +174,7 @@ export default function RequirementsPage() {
                   <td className="px-4 py-3.5">
                     <p className="font-medium text-primary">{req.name}</p>
                     <p className="text-xs text-muted">
-                      {req.phone} · {req.email}
+                      {req.email ? `${req.phone} · ${req.email}` : req.phone}
                     </p>
                   </td>
                   <td className="px-4 py-3.5 text-muted">

@@ -37,7 +37,7 @@ export default function SiteFooter() {
 
             <p className="mt-5 max-w-xs text-sm leading-7 text-white/80">
               Helping you explore property opportunities across
-              North Coastal Andhra Pradesh.
+              North Andhra Pradesh.
             </p>
           </div>
 

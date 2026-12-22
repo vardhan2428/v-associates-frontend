@@ -41,7 +41,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Explore Properties"
             title="Find a Place You'll Love"
-            description="Explore residential properties, commercial spaces, and plots with V Associates Real Estate and Consultancy."
+            description="Explore Residential Properties, Commercial Spaces and Plots with V Associates Real Estate & Consultancy."
             align="center"
           />
 

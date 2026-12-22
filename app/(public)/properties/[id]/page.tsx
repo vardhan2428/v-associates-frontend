@@ -7,6 +7,7 @@ import Container from "@/components/shared/container";
 import PropertyGallery from "@/components/public/property-gallery";
 import PropertyEnquiryModal from "@/components/public/property-enquiry-modal";
 import { getPublicProperty } from "@/services/property.api";
+import { getSafeMapEmbedUrl } from "@/lib/maps";
 import type { PropertyResponse } from "@/types/property";
 
 type Props = { params: Promise<{ id: string }> };
@@ -112,6 +113,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
     .filter(Boolean)
     .join(", ");
   const details = detailLines(property);
+  const mapEmbedUrl = getSafeMapEmbedUrl(property.location?.mapEmbedUrl);
 
   return (
     <section className="py-10 sm:py-14">
@@ -193,6 +195,24 @@ export default async function PropertyDetailsPage({ params }: Props) {
                 </div>
               ))}
             </dl>
+          </section>
+        )}
+
+        {mapEmbedUrl && (
+          <section className="mt-12 border-t border-border pt-10">
+            <h2 className="font-serif text-2xl font-semibold text-primary">
+              Location on map
+            </h2>
+            <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-surface-muted shadow-sm">
+              <iframe
+                src={mapEmbedUrl}
+                title={`Map location for ${property.title || "property"}`}
+                className="h-[340px] w-full border-0 sm:h-[400px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </section>
         )}
       </Container>

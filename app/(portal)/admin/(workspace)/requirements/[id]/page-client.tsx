@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Loader2, Mail, Phone, Trash2 } from "lucide-react";
+import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import {
@@ -21,6 +22,8 @@ export default function RequirementDetailPage() {
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -67,16 +70,25 @@ export default function RequirementDetailPage() {
     }
   }
 
-  async function handleDelete() {
+  function handleDelete() {
     if (!item) return;
-    if (!window.confirm("Delete this requirement permanently?")) return;
+    setConfirmDeleteOpen(true);
+  }
+
+  async function confirmDelete() {
+    if (!item) return;
+    setDeleting(true);
     try {
       await deleteRequirement(item.id);
+      setConfirmDeleteOpen(false);
       router.replace("/admin/requirements");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to delete requirement."
       );
+      setConfirmDeleteOpen(false);
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -163,12 +175,14 @@ export default function RequirementDetailPage() {
               {item.phone}
             </a>
           </p>
-          <p className="flex items-center gap-2">
-            <Mail size={15} className="text-brand-green" />
-            <a href={`mailto:${item.email}`} className="hover:underline">
-              {item.email}
-            </a>
-          </p>
+          {item.email && (
+            <p className="flex items-center gap-2">
+              <Mail size={15} className="text-brand-green" />
+              <a href={`mailto:${item.email}`} className="hover:underline">
+                {item.email}
+              </a>
+            </p>
+          )}
           <dl className="grid grid-cols-2 gap-3 border-t border-border pt-4">
             <div>
               <dt className="text-xs uppercase text-muted">Type</dt>
@@ -256,6 +270,16 @@ export default function RequirementDetailPage() {
           </Button>
         </form>
       </div>
+
+      <AlertDialog
+        open={confirmDeleteOpen}
+        title="Delete Requirement"
+        description="Delete this requirement permanently? This action cannot be undone."
+        confirmLabel="Delete"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onClose={() => setConfirmDeleteOpen(false)}
+      />
     </div>
   );
 }

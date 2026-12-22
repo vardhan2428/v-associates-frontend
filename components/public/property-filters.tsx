@@ -4,6 +4,20 @@
 import { useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { Select } from "@/components/ui/select";
+import type { PropertyType } from "@/types/property";
+
+export const PROPERTY_TYPE_OPTIONS: Array<{
+  label: string;
+  value: PropertyType;
+}> = [
+  { label: "Apartment", value: "APARTMENT" },
+  { label: "Independent House", value: "INDEPENDENT_HOUSE" },
+  { label: "Villa", value: "VILLA" },
+  { label: "Residential Plot", value: "RESIDENTIAL_PLOT" },
+  { label: "Agricultural Land", value: "AGRICULTURAL_LAND" },
+  { label: "Commercial Property", value: "COMMERCIAL_PROPERTY" },
+  { label: "Commercial Land", value: "COMMERCIAL_LAND" },
+];
 
 export type PropertyFiltersState = {
   search: string;
@@ -111,14 +125,11 @@ export default function PropertyFilters({
         <Select
           value={filters.category}
           onChange={(value) => updateFilter("category", value)}
-          ariaLabel="Filter by category"
+          ariaLabel="Filter by property type"
           size="lg"
           options={[
-            { label: "All Categories", value: "all" },
-            { label: "Residential", value: "residential" },
-            { label: "Commercial", value: "commercial" },
-            { label: "Plots", value: "plot" },
-            { label: "Agricultural Land", value: "agricultural" },
+            { label: "All Types", value: "all" },
+            ...PROPERTY_TYPE_OPTIONS,
           ]}
         />
 

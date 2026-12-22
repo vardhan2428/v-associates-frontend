@@ -17,6 +17,7 @@ import {
   Trash2,
   User,
 } from "lucide-react";
+import { AlertDialog } from "@/components/ui/alert-dialog";
 import { Select } from "@/components/ui/select";
 import { getMissingPublishFields } from "@/lib/property-publish-check";
 import {
@@ -90,23 +91,25 @@ export default function AdminPropertyOverviewPage() {
     }
   }
 
-  async function handleDelete() {
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+
+  function handleDelete() {
     if (!property) return;
-    if (
-      !window.confirm(
-        `Delete "${property.title || "this property"}"? This cannot be undone.`
-      )
-    ) {
-      return;
-    }
+    setConfirmDeleteOpen(true);
+  }
+
+  async function confirmDelete() {
+    if (!property) return;
     setBusy(true);
     try {
       await deleteProperty(property.id);
+      setConfirmDeleteOpen(false);
       router.replace("/admin/properties");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to delete property."
       );
+      setConfirmDeleteOpen(false);
       setBusy(false);
     }
   }
@@ -392,6 +395,16 @@ export default function AdminPropertyOverviewPage() {
           </div>
         </div>
       </div>
+
+      <AlertDialog
+        open={confirmDeleteOpen}
+        title="Delete Property"
+        description={`Delete "${property.title || "this property"}"? This action cannot be undone.`}
+        confirmLabel="Delete"
+        loading={busy}
+        onConfirm={confirmDelete}
+        onClose={() => setConfirmDeleteOpen(false)}
+      />
     </div>
   );
 }

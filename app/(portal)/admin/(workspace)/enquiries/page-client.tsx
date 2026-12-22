@@ -157,7 +157,7 @@ export default function EnquiriesPage() {
                   <td className="px-4 py-3.5">
                     <p className="font-medium text-primary">{enquiry.name}</p>
                     <p className="text-xs text-muted">
-                      {enquiry.phone} · {enquiry.email}
+                      {enquiry.email ? `${enquiry.phone} · ${enquiry.email}` : enquiry.phone}
                     </p>
                   </td>
                   <td className="px-4 py-3.5 text-muted">

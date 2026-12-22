@@ -13,6 +13,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { PROPERTY_TYPE_OPTIONS } from "@/components/public/property-filters";
 import { cn } from "@/lib/utils";
 
 const DISTRICTS = ["Visakhapatnam", "Vizianagaram", "Srikakulam"];
@@ -43,44 +44,47 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="relative flex min-h-[calc(100svh-5rem)] items-center justify-center overflow-hidden">
-      {/* Background image */}
-      <Image
-        src="/images/hero-property.jpg"
-        alt="Beautiful green landscapes and agricultural lands of Andhra Pradesh"
-        fill
-        priority
-        sizes="100vw"
-        className="scale-105 object-cover transition-transform duration-1000"
-      />
+    <section className="relative flex min-h-[calc(100svh-5rem)] items-center justify-center">
+      {/* Background image (clipped separately so dropdown menus are never clipped) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <Image
+          src="/images/hero-property.jpg"
+          alt="Beautiful green landscapes and agricultural lands of Andhra Pradesh"
+          fill
+          priority
+          sizes="100vw"
+          className="scale-105 object-cover transition-transform duration-1000"
+        />
 
-      {/* Sunlit royal green overlay */}
-      <div className="absolute inset-0 bg-primary/35" />
-      <div className="absolute inset-0 bg-linear-to-b from-primary/20 via-primary/30 to-primary/70" />
+        {/* Sunlit royal green overlay */}
+        <div className="absolute inset-0 bg-primary/35" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary/20 via-primary/30 to-primary/70" />
+      </div>
 
       {/* Content */}
       <div className="relative z-10 mx-auto w-full max-w-5xl px-5 py-16 text-center sm:px-8 sm:py-20">
         <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-4 py-1.5 text-xs font-medium tracking-[0.04em] text-white backdrop-blur-md sm:text-sm">
           <MapPin size={16} className="text-accent" />
-          <span>North Coastal Andhra Pradesh</span>
+          <span>North Andhra Pradesh</span>
         </div>
 
         <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-[-0.01em] text-white sm:text-5xl lg:text-[4.25rem]">
-          Find Your Land.
+          Today&apos;s Idea
           <span className="mt-1.5 block font-medium italic text-accent">
-            Build Your Future.
+            Tomorrow&apos;s Legacy
           </span>
         </h1>
 
         <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-7 text-white/95 sm:text-lg sm:leading-8">
-          Residential plots, homes, commercial spaces, and agricultural lands
-          across Visakhapatnam, Vizianagaram, and Srikakulam.
+          Every great future starts with a solid foundation.
+          <br />
+          Find the right property to turn your long-term vision into reality.
         </p>
 
         {/* Interactive quick property search */}
         <form
           onSubmit={handleSearch}
-          className="mx-auto mt-9 max-w-4xl rounded-2xl border border-white/25 bg-surface/95 p-3 text-left shadow-2xl backdrop-blur-md sm:p-4"
+          className="relative z-30 mx-auto mt-9 max-w-4xl rounded-2xl border border-white/25 bg-surface/95 p-3 text-left shadow-2xl backdrop-blur-md sm:p-4"
         >
           {/* Purpose tabs */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -160,14 +164,11 @@ export default function HeroSection() {
               <Select
                 value={category}
                 onChange={setCategory}
-                ariaLabel="Select property category"
+                ariaLabel="Select property type"
                 size="lg"
                 options={[
                   { label: "All Types", value: "all" },
-                  { label: "Residential", value: "residential" },
-                  { label: "Commercial", value: "commercial" },
-                  { label: "Plots", value: "plot" },
-                  { label: "Agricultural Land", value: "agricultural" },
+                  ...PROPERTY_TYPE_OPTIONS,
                 ]}
               />
             </div>
@@ -181,7 +182,7 @@ export default function HeroSection() {
         </form>
 
         {/* Quick district chips */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+        <div className="relative z-10 mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <span className="text-xs font-medium uppercase tracking-wider text-white/85">
             Popular:
           </span>
