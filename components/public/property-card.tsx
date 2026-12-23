@@ -45,10 +45,6 @@ export default function PropertyCard({
   bathrooms,
   area,
 }: PropertyCardProps) {
-  const sharePrice = totalPriceLabel
-    ? `${price} (${totalPriceLabel})`
-    : price;
-
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
       {/* Property image */}
@@ -85,7 +81,7 @@ export default function PropertyCard({
         <PropertyShareButton
           id={id}
           title={title}
-          price={sharePrice}
+          price={price}
           location={location}
           image={image}
           variant="icon"

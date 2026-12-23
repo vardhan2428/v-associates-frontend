@@ -200,7 +200,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .filter(Boolean)
     .join(", ");
   const { area, areaUnit } = resolveExtent(property);
-  const { primary, totalLabel } = formatDisplayPrice(
+  const { primary } = formatDisplayPrice(
     property.expectedPrice,
     area,
     areaUnit,
@@ -211,7 +211,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = property.title?.trim() || "Property Listing";
   const summaryParts = [
     primary,
-    totalLabel,
     extentText !== "Contact us for details" ? extentText : null,
     location || null,
   ].filter(Boolean);
@@ -293,7 +292,6 @@ export default async function PropertyDetailsPage({ params }: Props) {
   const extentText = formatExtent(area, areaUnit);
   const {
     primary: displayPrice,
-    totalLabel,
     totalAmount,
   } = formatDisplayPrice(
     property.expectedPrice,
@@ -484,11 +482,7 @@ export default async function PropertyDetailsPage({ params }: Props) {
               <PropertyShareButton
                 id={property.id}
                 title={title}
-                price={
-                  totalLabel
-                    ? `${displayPrice} (${totalLabel})`
-                    : displayPrice
-                }
+                price={displayPrice}
                 location={shortLocation}
                 image={images[0] || "/images/properties/house-1.jpg"}
                 variant="button"
