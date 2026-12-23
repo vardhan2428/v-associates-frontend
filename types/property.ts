@@ -427,7 +427,11 @@ export interface PropertySummary {
   priceNegotiable: boolean;
   status: PropertyStatus;
   featured: boolean;
+  village: string | null;
+  mandal: string | null;
   district: string | null;
+  area: number | null;
+  areaUnit: AreaUnit | null;
   primaryImageUrl: string | null;
   createdAt: string;
   updatedAt: string;

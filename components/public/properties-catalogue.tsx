@@ -47,6 +47,7 @@ export default function PropertiesCatalogue() {
     location: searchParams.get("location") ?? "all",
     category: searchParams.get("category") ?? "all",
     purpose: searchParams.get("purpose") ?? "all",
+    featuredOnly: searchParams.get("featured") === "true",
     sort: searchParams.get("sort") ?? "newest",
   };
 
@@ -73,7 +74,8 @@ export default function PropertiesCatalogue() {
       next.location !== filters.location ||
       next.sort !== filters.sort ||
       next.category !== filters.category ||
-      next.purpose !== filters.purpose
+      next.purpose !== filters.purpose ||
+      next.featuredOnly !== filters.featuredOnly
     ) {
       setPage(0);
     }
@@ -97,6 +99,7 @@ export default function PropertiesCatalogue() {
             filters.purpose === "all"
               ? undefined
               : PURPOSE_MAP[filters.purpose],
+          featured: filters.featuredOnly ? true : undefined,
           sort: SORT_MAP[filters.sort] ?? "createdAt,desc",
         });
         if (!active) return;
@@ -127,6 +130,7 @@ export default function PropertiesCatalogue() {
     filters.location,
     filters.category,
     filters.purpose,
+    filters.featuredOnly,
     filters.sort,
   ]);
 

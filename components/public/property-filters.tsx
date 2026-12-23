@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { Select } from "@/components/ui/select";
 import type { PropertyType } from "@/types/property";
 
@@ -24,6 +24,7 @@ export type PropertyFiltersState = {
   location: string;
   category: string;
   purpose: string;
+  featuredOnly: boolean;
   sort: string;
 };
 
@@ -37,6 +38,7 @@ const defaultFilters: PropertyFiltersState = {
   location: "all",
   category: "all",
   purpose: "all",
+  featuredOnly: false,
   sort: "newest",
 };
 
@@ -51,9 +53,9 @@ export default function PropertyFilters({
     initialValues ?? defaultFilters
   );
 
-  function updateFilter(
-    key: keyof PropertyFiltersState,
-    value: string
+  function updateFilter<K extends keyof PropertyFiltersState>(
+    key: K,
+    value: PropertyFiltersState[K]
   ) {
     const updatedFilters = { ...filters, [key]: value };
     setFilters(updatedFilters);
@@ -70,6 +72,7 @@ export default function PropertyFilters({
     filters.location !== "all" ||
     filters.category !== "all" ||
     filters.purpose !== "all" ||
+    filters.featuredOnly ||
     filters.sort !== "newest";
 
   return (
@@ -146,22 +149,41 @@ export default function PropertyFilters({
         />
       </div>
 
-      <div className="mt-4 flex flex-col gap-2 sm:max-w-xs">
-        <label className="text-sm font-medium text-foreground">
-          Sort Properties
-        </label>
+      <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2 sm:w-64">
+          <label className="text-sm font-medium text-foreground">
+            Sort Properties
+          </label>
 
-        <Select
-          value={filters.sort}
-          onChange={(value) => updateFilter("sort", value)}
-          ariaLabel="Sort properties"
-          size="lg"
-          options={[
-            { label: "Newest First", value: "newest" },
-            { label: "Price: Low to High", value: "price-low" },
-            { label: "Price: High to Low", value: "price-high" },
-          ]}
-        />
+          <Select
+            value={filters.sort}
+            onChange={(value) => updateFilter("sort", value)}
+            ariaLabel="Sort properties"
+            size="lg"
+            options={[
+              { label: "Newest First", value: "newest" },
+              { label: "Price: Low to High", value: "price-low" },
+              { label: "Price: High to Low", value: "price-high" },
+            ]}
+          />
+        </div>
+
+        <button
+          type="button"
+          aria-pressed={filters.featuredOnly}
+          onClick={() => updateFilter("featuredOnly", !filters.featuredOnly)}
+          className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-semibold transition ${
+            filters.featuredOnly
+              ? "border-brand-green bg-brand-green text-white shadow-sm"
+              : "border-border bg-background text-primary hover:border-brand-green hover:bg-brand-green/5"
+          }`}
+        >
+          <Star
+            size={16}
+            className={filters.featuredOnly ? "fill-current" : "text-brand-green"}
+          />
+          Featured Only
+        </button>
       </div>
     </div>
   );

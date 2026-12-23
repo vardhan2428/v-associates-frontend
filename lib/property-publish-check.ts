@@ -47,15 +47,13 @@ export function getMissingPublishFields(property: PropertyResponse): string[] {
       "Location: Village",
       "Location: Mandal",
       "Location: District",
-      "Location: State",
-      "Location: Pincode"
+      "Location: State"
     );
   } else {
     requireText(missing, property.location.village, "Location: Village");
     requireText(missing, property.location.mandal, "Location: Mandal");
     requireText(missing, property.location.district, "Location: District");
     requireText(missing, property.location.state, "Location: State");
-    requireText(missing, property.location.pincode, "Location: Pincode");
   }
 
   // 4. Images

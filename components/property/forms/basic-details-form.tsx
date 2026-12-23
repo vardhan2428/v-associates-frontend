@@ -19,7 +19,7 @@ import { updateBasicDetails } from "@/services/property.api";
 const basicDetailsSchema = z.object({
   title: z.string().max(200, "Title cannot exceed 200 characters"),
   description: z.string(),
-  listingPurpose: z.enum(["SALE", "RENT", "LEASE"]),
+  listingPurpose: z.enum(["SALE", "RENT", "LEASE"]).or(z.literal("")),
   expectedPrice: z.string().refine(
         (value) =>
             value.trim() === "" ||
@@ -62,7 +62,7 @@ export default function BasicDetailsForm({
     defaultValues: {
       title: property.title ?? "",
       description: property.description ?? "",
-      listingPurpose: property.listingPurpose ?? "SALE",
+      listingPurpose: property.listingPurpose ?? "",
       expectedPrice: property.expectedPrice?.toString() ?? "",
       priceNegotiable: property.priceNegotiable,
     },
@@ -72,7 +72,7 @@ export default function BasicDetailsForm({
     reset({
       title: property.title ?? "",
       description: property.description ?? "",
-      listingPurpose: property.listingPurpose ?? "SALE",
+      listingPurpose: property.listingPurpose ?? "",
       expectedPrice: property.expectedPrice?.toString() ?? "",
       priceNegotiable: property.priceNegotiable,
     });
@@ -96,8 +96,10 @@ export default function BasicDetailsForm({
         payload.description = values.description.trim() || null;
       }
 
-      if (values.listingPurpose !== (property.listingPurpose ?? "SALE")) {
-        payload.listingPurpose = values.listingPurpose as ListingPurpose;
+      if (values.listingPurpose !== (property.listingPurpose ?? "")) {
+        payload.listingPurpose = values.listingPurpose
+          ? (values.listingPurpose as ListingPurpose)
+          : null;
       }
 
       const normalizedPrice = values.expectedPrice.trim();
@@ -128,7 +130,7 @@ export default function BasicDetailsForm({
       reset({
         title: updatedProperty.title ?? "",
         description: updatedProperty.description ?? "",
-        listingPurpose: updatedProperty.listingPurpose ?? "SALE",
+        listingPurpose: updatedProperty.listingPurpose ?? "",
         expectedPrice: updatedProperty.expectedPrice?.toString() ?? "",
         priceNegotiable: updatedProperty.priceNegotiable,
       });
@@ -180,13 +182,19 @@ export default function BasicDetailsForm({
         placeholder="Select listing purpose"
       />
 
-      <FormField
-        label="Expected Price (₹)"
-        type="number"
-        {...register("expectedPrice")}
-        placeholder="Enter expected price"
-        error={errors.expectedPrice?.message}
-      />
+      <div className="space-y-1.5">
+        <FormField
+          label="Price per Unit / Extent (₹)"
+          type="number"
+          {...register("expectedPrice")}
+          placeholder="Enter price per sq yd, sq ft, or acre"
+          error={errors.expectedPrice?.message}
+        />
+        <p className="text-xs text-muted">
+          Enter the rate per unit (for Rent, enter monthly rent). Total amount
+          is calculated automatically from the property extent.
+        </p>
+      </div>
 
       <div className="flex items-center gap-3">
         <input

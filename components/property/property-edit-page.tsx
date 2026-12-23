@@ -229,13 +229,14 @@ export default function PropertyEditPage() {
             type="button"
             onClick={handleToggleFeatured}
             disabled={isUpdatingFeatured}
-            className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition disabled:opacity-50 ${
+            aria-pressed={property.featured}
+            className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-sm font-semibold transition disabled:opacity-50 ${
               property.featured
-                ? "border-accent bg-warning-soft text-warning"
-                : "border-border bg-background text-muted hover:text-primary"
+                ? "border-brand-green bg-brand-green text-white shadow-sm hover:bg-primary-hover"
+                : "border-border bg-background text-muted hover:border-brand-green hover:text-primary"
             }`}
           >
-            <Star size={15} className={property.featured ? "fill-accent text-accent" : ""} />
+            <Star size={15} className={property.featured ? "fill-current" : "text-brand-green"} />
             {property.featured ? "Featured" : "Feature"}
           </button>
 

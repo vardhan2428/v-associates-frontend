@@ -1,4 +1,7 @@
 import { Suspense } from "react";
+import Link from "next/link";
+import { ArrowRight, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import HeroSection from "@/components/public/hero-section";
 import Container from "@/components/shared/container";
 import SectionHeading from "@/components/shared/section-heading";
@@ -55,6 +58,22 @@ export default function HomePage() {
             >
               <FeaturedProperties />
             </Suspense>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Button asChild variant="outline">
+              <Link href="/properties?featured=true">
+                <Star size={15} className="fill-brand-green text-brand-green" />
+                View Featured Properties
+              </Link>
+            </Button>
+
+            <Button asChild>
+              <Link href="/properties">
+                View All Properties
+                <ArrowRight size={16} />
+              </Link>
+            </Button>
           </div>
         </Container>
       </section>

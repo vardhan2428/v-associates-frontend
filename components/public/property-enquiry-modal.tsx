@@ -42,6 +42,7 @@ export default function PropertyEnquiryModal({
         type="button"
         size="lg"
         variant="gold"
+        className="w-full"
         onClick={() => setIsOpen(true)}
       >
         Enquire About This Property

@@ -7,6 +7,7 @@ import {
   Eye,
   Image as ImageIcon,
 } from "lucide-react";
+import FeaturedBadge from "@/components/shared/featured-badge";
 import type {
   PropertyStatus,
 } from "@/types/property";
@@ -16,8 +17,10 @@ export type AdminProperty = {
   title: string;
   location: string;
   price: string;
+  pricePerExtent?: string | null;
   category: string;
   status: PropertyStatus;
+  featured?: boolean;
   image: string | null;
 
   // Optional property details
@@ -78,11 +81,14 @@ export default function AdminPropertyCard({
           </div>
         )}
 
-        <span
-          className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold ${statusStyles[property.status]}`}
-        >
-          {statusLabels[property.status]}
-        </span>
+        <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-semibold leading-none ${statusStyles[property.status]}`}
+          >
+            {statusLabels[property.status]}
+          </span>
+          {property.featured && <FeaturedBadge />}
+        </div>
       </div>
 
       {/* Property Details */}
@@ -96,16 +102,28 @@ export default function AdminPropertyCard({
             {property.title}
           </h3>
 
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
-            <MapPin size={15} className="shrink-0" />
-            {property.location}
+          <p
+            title={property.location}
+            className="mt-2 flex items-start gap-1.5 text-sm leading-5 text-muted"
+          >
+            <MapPin size={15} className="mt-0.5 shrink-0" />
+            <span className="line-clamp-2">{property.location}</span>
           </p>
         </div>
 
         <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-          <p className="font-display text-lg font-bold text-primary">
-            {property.price}
-          </p>
+          <div className="min-w-0">
+            <p className="font-display text-lg font-bold tabular-nums text-primary">
+              {property.price}
+            </p>
+            {(property.area || property.pricePerExtent) && (
+              <p className="mt-0.5 text-xs font-medium tabular-nums text-muted">
+                {[property.area, property.pricePerExtent]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
+          </div>
 
           <div className="flex items-center gap-1">
             <Link

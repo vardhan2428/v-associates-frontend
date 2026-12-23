@@ -13,6 +13,7 @@ export interface GetPropertiesParams {
   status?: PropertyStatus;
   district?: string;
   listingPurpose?: ListingPurpose;
+  featured?: boolean;
 }
 
 async function handleResponse<T>(response: Response): Promise<T> {
@@ -337,6 +338,10 @@ export async function getAllProperties(
     query.set("listingPurpose", params.listingPurpose);
   }
 
+  if (params.featured !== undefined) {
+    query.set("featured", String(params.featured));
+  }
+
   const response = await apiRequest(
     `/api/v1/properties?${query.toString()}`
   );
@@ -382,7 +387,7 @@ export async function deleteProperty(propertyId: string): Promise<void> {
 
 /** Fetch the public, summary-only catalogue without requiring an admin session. */
 export async function getPublicProperties(
-  params: Pick<GetPropertiesParams, "page" | "size" | "sort" | "search" | "propertyType" | "propertyTypes" | "district" | "listingPurpose"> = {}
+  params: Pick<GetPropertiesParams, "page" | "size" | "sort" | "search" | "propertyType" | "propertyTypes" | "district" | "listingPurpose" | "featured"> = {}
 ): Promise<PageResponse<PropertySummary>> {
   const query = new URLSearchParams({
     page: String(params.page ?? 0),
@@ -396,6 +401,7 @@ export async function getPublicProperties(
     params.propertyTypes.forEach((t) => query.append("propertyTypes", t));
   }
   if (params.listingPurpose) query.set("listingPurpose", params.listingPurpose);
+  if (params.featured !== undefined) query.set("featured", String(params.featured));
   const baseUrl = process.env.NEXT_PUBLIC_API_URL;
   if (!baseUrl) throw new Error("NEXT_PUBLIC_API_URL is not configured.");
   const response = await fetch(`${baseUrl}/api/v1/properties/public?${query}`, { cache: "no-store" });

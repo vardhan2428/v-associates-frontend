@@ -13,11 +13,11 @@ import {
   MapPin,
   Pencil,
   Phone,
-  Star,
   Trash2,
   User,
 } from "lucide-react";
 import { AlertDialog } from "@/components/ui/alert-dialog";
+import FeaturedBadge from "@/components/shared/featured-badge";
 import { Select } from "@/components/ui/select";
 import { getMissingPublishFields } from "@/lib/property-publish-check";
 import {
@@ -196,12 +196,7 @@ export default function AdminPropertyOverviewPage() {
             <h1 className="font-display text-2xl font-bold text-primary">
               {property.title?.trim() || "Untitled Property"}
             </h1>
-            {property.featured && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-semibold text-warning">
-                <Star size={12} className="fill-accent text-accent" />
-                Featured
-              </span>
-            )}
+            {property.featured && <FeaturedBadge />}
           </div>
           <p className="text-sm text-muted">
             {property.propertyType.replaceAll("_", " ")} ·{" "}

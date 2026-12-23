@@ -25,6 +25,11 @@ import type {
   PropertySummary,
 } from "@/types/property";
 import { deleteProperty, getAllProperties } from "@/services/property.api";
+import {
+  formatDisplayPrice,
+  formatExtent,
+  formatLocationLine,
+} from "@/lib/public-property-mapper";
 
 const PAGE_SIZE = 9;
 
@@ -42,45 +47,37 @@ function formatPropertyType(type: PropertyType): string {
   return labels[type];
 }
 
-function formatPrice(
-  price: number | null,
-  listingPurpose: string,
-  negotiable: boolean
-): string {
-  if (price === null) {
-    return "Price on request";
-  }
-
-  const formattedPrice = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(price);
-
-  const purpose =
-    listingPurpose === "RENT"
-      ? "/ month"
-      : listingPurpose === "LEASE"
-        ? " (Lease)"
-        : "";
-
-  return `${formattedPrice}${purpose}${negotiable ? " · Negotiable" : ""}`;
-}
-
 function mapProperty(
   property: PropertySummary
 ): AdminProperty {
+  const { primary, totalLabel } = formatDisplayPrice(
+    property.expectedPrice,
+    property.area,
+    property.areaUnit,
+    property.listingPurpose
+  );
+
+  const leaseSuffix =
+    property.listingPurpose === "LEASE" ? " (Lease)" : "";
+  const negSuffix = property.priceNegotiable ? " · Negotiable" : "";
+
   return {
     id: property.id,
     title: property.title?.trim() || "Untitled Property",
-    location: property.district || "Location not specified",
-    price: formatPrice(
-      property.expectedPrice,
-      property.listingPurpose,
-      property.priceNegotiable
+    location: formatLocationLine(
+      property.village,
+      property.mandal,
+      property.district
     ),
+    price: `${primary}${leaseSuffix}${negSuffix}`,
+    pricePerExtent: totalLabel,
+    area:
+      property.area != null && property.area > 0
+        ? formatExtent(property.area, property.areaUnit)
+        : undefined,
     category: formatPropertyType(property.propertyType),
     status: property.status,
+    featured: property.featured,
     image: property.primaryImageUrl,
   };
 }
